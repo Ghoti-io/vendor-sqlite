@@ -22,7 +22,7 @@ ifeq ($(BUILD),debug)
 endif
 
 # Tested before the platform rewrite below, so a command-line BUILD=debug and
-# an environment BUILD=debug both select -O0. See CONVENTIONS.md section 6.
+# an environment BUILD=debug both select -O0.
 ifeq ($(BUILD),debug)
 OPT_CFLAGS := -O0
 else
@@ -135,7 +135,7 @@ SQLITE_CFLAGS := -Wno-strict-aliasing -Wno-float-conversion -Wno-unused-but-set-
 LIB_CFLAGS := $(CFLAGS) -fvisibility=hidden $(SQLITE_CFLAGS) $(EXTRA_CFLAGS)
 LDFLAGS := $(EXTRA_LDFLAGS)
 ifeq ($(OS_NAME), Linux)
-# TODO(windows): the Windows link line is not -pthread -ldl. See notes/suite/WINDOWS-TODO.md.
+# TODO(windows): the Windows link line is not -pthread -ldl.
 SQLITE_LIBS := -pthread -ldl -lm
 else
 SQLITE_LIBS :=
